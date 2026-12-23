@@ -489,13 +489,19 @@ img {
 .article-hero {
   margin: 0 auto 2.5rem;
 
+  // Many news pictures are portal screenshots with white edges: show them
+  // whole (no cover crop) so the rounded corners and the thin border follow
+  // the real edges of the image instead of cutting into it
   img {
     display: block;
-    width: 100%;
+    width: auto;
+    max-width: 100%;
+    height: auto;
     max-height: 440px;
-    object-fit: cover;
-    border-radius: $border-radius-lg;
-    box-shadow: $shadow-md;
+    margin: 0 auto;
+    border: 1px solid $la-line;
+    border-radius: $border-radius;
+    box-shadow: $shadow-sm;
   }
 }
 
@@ -1447,6 +1453,10 @@ table {
 #communityAction {
   border-radius: 1.25rem;
   overflow: hidden;
+  // Mobile Chrome and Safari stop clipping to the rounded corners while a
+  // slide is moving (the transform gets its own layer): isolate fixes it
+  isolation: isolate;
+  transform: translateZ(0);
   box-shadow: $shadow-md;
   background: $la-forest;
 

@@ -1,26 +1,4 @@
-<!DOCTYPE html>
-<html lang="{{ page.lang | default: site.lang | default: "en" }}">
-
-  {%- include head.html -%}
-
-  <body>
-
-    {%- include header.html -%}
-
-    {%- if page.picture -%}
-    <div class="page-hero">
-      <img src="{{ page.picture }}" alt="{{ page.title }}" class="img-fluid">
-    </div>
-    {%- endif -%}
-
-    <main class="page-content" aria-label="Content">
-      <div id="container-single-news" class="container">
-        {{ content }}
-      </div>
-    </main>
-
-    {%- include footer.html -%}
-
-  </body>
-
-</html>
+---
+layout: default
+---
+{{ content }}

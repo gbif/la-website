@@ -1,23 +1,18 @@
 <!DOCTYPE html>
 <html lang="{{ page.lang | default: site.lang | default: "en" }}">
 
-    {%- include head.html -%}
+  {%- include head.html -%}
 
-    <body>
+  <body class="home d-flex flex-column min-vh-100">
 
-        {%- include header.html -%}
+    {%- include header.html -%}
 
-      <main class="page-content" aria-label="Content">
-        {%- include carousel.html -%}
-        {{ content }}
-        {% comment %}
-        {%- include carousel-people.html -%}
-        {% endcomment %}
+    <main id="main-content" class="flex-grow-1" aria-label="Content">
+      {{ content }}
+    </main>
 
-      </main>
+    {%- include footer.html -%}
 
-        {%- include footer.html -%}
-
-    </body>
+  </body>
 
 </html>

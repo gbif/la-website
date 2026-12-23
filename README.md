@@ -115,6 +115,14 @@ The status can be _Under development_ or _In discussion_.
 
 The participant will be automatically added to the list.    
 
+#### World map and figures of the home page
+
+The world map and the figures on the home page (live portals, countries) are computed from `_data/ala-summary-gdocs-sheet1.csv` every time the site is built, so there is nothing to draw by hand:
+
+- A participant with `Status_abrev` = `live` colours its country in dark green; any other listed participant colours it in light green.
+- Rows with `LA_web_status` = `no-list` (or empty) are not shown.
+- The `Area` column is matched with the countries of the map in `_data/map_areas.yml`. If you add a participant with a new `Area`, add a line there, e.g. `Ireland: [ireland]` (the country name in lower case, with spaces replaced by `-`).
+
 ### How to add an event 
 
 1. Create a new file in the __events_ folder with the extension (.md for markdown). The name does not matter. There is **no html or css code** inside this file. It is quite easy to maintain for non tech people.  

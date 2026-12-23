@@ -1,0 +1,35 @@
+{%- comment -%}
+  Computes community figures from _data/ala-summary-gdocs-sheet1.csv and
+  _data/map_areas.yml. Include it before using any of these variables:
+    la_live_portals    number of listed portals whose status is "live"
+    la_live_countries  array of map ids of countries with a live portal
+    la_dev_countries   array of map ids of countries in development only
+    la_countries       number of countries involved (live + development)
+{%- endcomment -%}
+{%- assign la_live_portals = 0 -%}
+{%- assign la_live_all = "" | split: "" -%}
+{%- assign la_dev_all = "" | split: "" -%}
+{%- for p in site.data.ala-summary-gdocs-sheet1 -%}
+  {%- assign web_status = p.LA_web_status | default: "" | strip -%}
+  {%- if web_status == "" or web_status == "no-list" -%}{%- continue -%}{%- endif -%}
+  {%- if p.Status_abrev == "live" -%}
+    {%- if web_status == "highlight" or web_status == "list" -%}
+      {%- assign la_live_portals = la_live_portals | plus: 1 -%}
+    {%- endif -%}
+  {%- endif -%}
+  {%- assign area_ids = site.data.map_areas[p.Area] -%}
+  {%- for id in area_ids -%}
+    {%- if p.Status_abrev == "live" -%}
+      {%- assign la_live_all = la_live_all | push: id -%}
+    {%- else -%}
+      {%- assign la_dev_all = la_dev_all | push: id -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endfor -%}
+{%- assign la_live_countries = la_live_all | uniq -%}
+{%- assign la_dev_countries = "" | split: "" -%}
+{%- for id in la_dev_all -%}
+  {%- unless la_live_countries contains id -%}{%- assign la_dev_countries = la_dev_countries | push: id -%}{%- endunless -%}
+{%- endfor -%}
+{%- assign la_dev_countries = la_dev_countries | uniq -%}
+{%- assign la_countries = la_live_countries.size | plus: la_dev_countries.size -%}

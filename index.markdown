@@ -84,7 +84,7 @@ description: The open community around the Atlas of Living Australia platform. N
     <div class="row align-items-center">
       <div class="col-lg-4 mb-4 mb-lg-0">
         <div class="eyebrow">A worldwide community</div>
-        <h2 class="map-title text-balance">From Sweden to Tanzania, from Guatemala to Australia</h2>
+        <h2 class="map-title text-balance">From Croatia to Tanzania, from Guatemala to Australia</h2>
         <p>National and thematic portals in {{ la_countries }} countries use or are evaluating the Living Atlases platform. This map is drawn from our participants list, so it updates itself whenever a portal goes live.</p>
         <a class="btn btn-primary mt-2" href="{{ '/participants' | relative_url }}">See all participants</a>
       </div>

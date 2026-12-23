@@ -5,6 +5,8 @@ institution: Swedish Biodiversity Data Infrastructure
 
 ## {{ page.institution }}
 
+> **Note:** SBDI now uses a [GBIF hosted portal](https://www.gbif.org/hosted-portals) at [sbdi.se](https://sbdi.se/). The former Living Atlas addresses (biodiversitydata.se) redirect there, so the modules listed below are kept for reference.
+
 {% include browser-frame.html country="se" %}
 
 #### Description

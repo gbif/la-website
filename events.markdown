@@ -6,7 +6,7 @@ permalink: /events/
 ---
 
 <div class="table-responsive">
-	<table class="table table-bordered table-hover"> 
+	<table class="table table-bordered table-hover table-stack"> 
 		<thead class="thead-light">
 			<tr>
 				<th> Name </th>
@@ -23,13 +23,13 @@ permalink: /events/
 						{{ event.title }}
 					</a>
 				</td>
-				<td> 
+				<td data-label="Type"> 
 					{{ event.type }}
 				</td>
-				<td>
+				<td data-label="Date">
 					{{ event.date_shown }}
 				</td>
-				<td>
+				<td data-label="Status">
 					{{ event.status }}
 				</td>
 			</tr>

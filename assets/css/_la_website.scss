@@ -479,8 +479,10 @@ img {
     }
   }
 
+  // break-word (not anywhere): long URLs still wrap, but the column keeps
+  // the width of its longest word instead of shrinking to one letter
   td a {
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
   }
 }
 
@@ -611,6 +613,60 @@ table {
 .column-centered {
   text-align: center;
   vertical-align: middle;
+}
+
+// Keep date ranges on one line ("2025-10-21 to 2025-10-24" broke at hyphens)
+.table-stack td[data-label="Date"] {
+  white-space: nowrap;
+}
+
+// List tables (events, participants, projects) become stacked cards on
+// phones: one card per row, the first cell as its title and the other cells
+// labelled with the column name taken from their data-label attribute
+@include media-breakpoint-down(sm) {
+  .table-responsive > .table-stack {
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    overflow: visible;
+
+    thead { display: none; }
+
+    tbody, tr, td { display: block; }
+
+    tr {
+      margin-bottom: .75rem;
+      padding: .9rem 1rem;
+      background: #fff;
+      border: 1px solid $la-line;
+      border-radius: $border-radius-lg;
+      box-shadow: $shadow-sm;
+    }
+
+    tbody tr:hover { background: #fff; }
+
+    td {
+      padding: .15rem 0;
+      border: 0;
+      text-align: left;
+    }
+
+    td:first-child {
+      padding-bottom: .4rem;
+      font-size: 1.05rem;
+    }
+
+    td[data-label]::before {
+      content: attr(data-label);
+      display: inline-block;
+      min-width: 6.5rem;
+      color: $la-muted;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+  }
 }
 
 // ---------------------------------------------------------------------------

@@ -2,6 +2,24 @@
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  {%- assign page_title = page.institution | default: page.title -%}
+  {%- if page.url == "/" or page_title == nil %}
+  <title>{{ site.title }} · {{ site.tagline }}</title>
+  {%- else %}
+  <title>{{ page_title | strip_html | strip }} · {{ site.title }}</title>
+  {%- endif %}
+  {%- assign page_description = page.description | default: page.summary | default: site.tagline %}
+  <meta name="description" content="{{ page_description | strip_html | strip_newlines | strip | escape }}">
+  <meta name="theme-color" content="#0e3b2c">
+  <meta property="og:site_name" content="{{ site.title }}">
+  <meta property="og:title" content="{{ page_title | default: site.title | strip_html | strip | escape }}">
+  <meta property="og:description" content="{{ page_description | strip_html | strip_newlines | strip | escape }}">
+  <meta property="og:image" content="{{ page.picture | default: '/assets/img/participants/au-5.jpg' | absolute_url }}">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Signika:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="//cdn.jsdelivr.net/npm/@mdi/font@6.5.95/css/materialdesignicons.min.css" rel="stylesheet" type="text/css">
   <link rel="stylesheet" href="{{ "/assets/css/main.css" | relative_url }}">
   <link rel="shortcut icon" href="{{ "/assets/img/header/favicon.ico" | relative_url }}"/>
 
@@ -9,7 +27,4 @@
   {%- if jekyll.environment == 'production' and site.google_analytics -%}
     {%- include google-analytics.html -%}
   {%- endif -%}
-  <link href="https://fonts.googleapis.com/css2?family=Signika:wght@300;400;500&display=swap" rel="stylesheet" rel="preload" as="style">
-  <link href="//cdn.jsdelivr.net/npm/@mdi/font@6.5.95/css/materialdesignicons.min.css" rel="stylesheet" type="text/css">
-
 </head>

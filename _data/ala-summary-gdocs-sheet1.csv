@@ -13,7 +13,7 @@ Elurikkus,Estonia,Estonia,Voting,,Estonian & English,Moved to plutof software,,H
 GBIF Benin,Benin,Benin,Voting,Hosted by GBIF FR,French,Live,Yes,Via GBIF France,http://portail.gbifbenin.org/,highlight,dev@gbif.fr,2016,live,gbif_benin,ganglocj@gmail.com
 GBIF France,France,France,Voting,,French,Live,Yes,High,http://portail.gbif.fr/,highlight,dev@gbif.fr,2015,live,gbif_france,anne-sophie.archambeau@mnhn.fr
 GBIF Spain,Spain,Spain,Voting,,Spanish & English & Catalan,Live,Yes,High,https://datos.gbif.es/,highlight,support@gbif.es,2014,live,gbif_spain,pando@gbif.es
-Swedish Biodiversity Data Infrastructure,Sweden,Sweden,Voting,,English & Swedish,Live,Yes,High,https://biodiversitydata.se/,highlight,support@biodiversitydata.se,2016,live,bioatlas_sweden,Veronika.Johansson@nrm.se
+Swedish Biodiversity Data Infrastructure,Sweden,Sweden,Voting,Moved to a GBIF hosted portal (biodiversitydata.se redirects to sbdi.se),English & Swedish,Moved to portals,Yes,High,https://sbdi.se/,no-list,support@biodiversitydata.se,2016,,bioatlas_sweden,Veronika.Johansson@nrm.se
 GBIF Portugal,Portugal,Portugal,Voting,,Portuguese,Live,Yes,Low doing normal maintenance & use,https://dados.gbif.pt/,highlight,node@gbif.pt,2010,live,gbif_portugal,ruifigueira@isa.ulisboa.pt
 GBIF Togo,Togo,Togo,Voting,Hosted by GBIF FR,French,Live,Yes,Via GBIF France,http://portail.togo.gbif.fr/,highlight,dev@gbif.fr,2016,live,gbif_togo,pradji@hotmail.com
 Biodiversity Portal (PortalBio),Brazil,,,"Institution, not the node (Instituto Chico Mendes de Conservaçao de Biodiversidad)",Portuguese,Offline,No,High,https://portaldabiodiversidade.icmbio.gov.br/portal/,no-list,dados.biodiversidade@icmbio.gov.br,2014,offline,,

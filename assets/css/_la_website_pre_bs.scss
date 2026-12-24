@@ -1,8 +1,70 @@
-$body-bg: #fafafa;
-$primary: #78b578;
+// ---------------------------------------------------------------------------
+// Living Atlases design tokens (loaded BEFORE Bootstrap, so they override
+// Bootstrap's !default variables).
+// ---------------------------------------------------------------------------
+
+// Brand palette
+$la-forest:       #0e3b2c;   // deep forest, used for dark surfaces
+$la-forest-2:     #15513c;
+$la-green:        #2e7d4f;   // main brand green (accessible on white)
+$la-green-dark:   #23633e;
+$la-leaf:         #78b578;   // same as the la-toolkit theme
+$la-mint:         #e7f2e8;
+$la-mint-2:       #d3e8d5;
+$la-sand:         #f6f7f3;   // page background
+$la-ink:          #1d2b24;   // headings
+$la-text:         #3c4a43;   // body text
+$la-muted:        #6a7a71;
+$la-line:         #e3e8e2;
+$la-amber:        #f2a541;
+$la-sky:          #3c8dbc;
+
+// Bootstrap overrides
+$body-bg: $la-sand;
+$body-color: $la-text;
+$primary: $la-green;
+$secondary: $la-leaf;
 
 $theme-colors: (
-  // same as the la-toolkit theme
   "primary": $primary,
-  "secondary": #a1cba1,
+  "secondary": $secondary,
+  "success": #3d9a5b,
+  "info": $la-sky,
+  "warning": $la-amber,
+  "dark": $la-forest,
 );
+
+$link-color: $la-green;
+$link-hover-color: $la-green-dark;
+
+$font-family-sans-serif: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$headings-font-family: "Signika", "Inter", system-ui, sans-serif;
+$headings-font-weight: 600;
+$headings-color: $la-ink;
+$line-height-base: 1.65;
+
+$border-radius: .625rem;
+$border-radius-lg: 1rem;
+$border-radius-sm: .4rem;
+$border-color: $la-line;
+
+$btn-font-weight: 600;
+$btn-padding-y: .55rem;
+$btn-padding-x: 1.15rem;
+$btn-padding-y-lg: .8rem;
+$btn-padding-x-lg: 1.6rem;
+$btn-focus-width: .2rem;
+
+$table-border-color: $la-line;
+$table-hover-bg: rgba($la-mint, .55);
+$table-cell-padding: .85rem 1rem;
+
+$dropdown-border-color: $la-line;
+$dropdown-link-active-bg: $la-green;
+$dropdown-padding-y: .5rem;
+
+$card-border-color: $la-line;
+$card-border-radius: $border-radius-lg;
+
+$tooltip-bg: $la-forest;
+$tooltip-max-width: 280px;

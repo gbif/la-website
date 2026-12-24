@@ -3,20 +3,49 @@
 
   {%- include head.html -%}
 
-  <!--https://stackoverflow.com/questions/40853952/bootstrap-footer-at-the-bottom-of-the-page -->
-  <body class="d-flex flex-column min-vh-100">
+  {%- assign is_article = false -%}
+  {%- if page.collection == "posts" or page.collection == "events" or page.collection == "projects" or page.collection == "participants" -%}
+    {%- assign is_article = true -%}
+  {%- endif %}
+  <body class="d-flex flex-column min-vh-100{% if is_article %} is-article{% endif %}{% if page.collection %} collection-{{ page.collection }}{% endif %}">
 
     {%- include header.html -%}
 
-    {%- if page.picture -%}
-    <div class="page-hero">
-      <img src="{{ page.picture }}" alt="{{ page.title }}" class="img-fluid">
-    </div>
-    {%- endif -%}
+    <main id="main-content" class="flex-grow-1" aria-label="Content">
+      {%- comment -%}
+        Most content starts with "## {{ page.title }}". When the first heading
+        repeats the page title it is removed here, because the title is shown
+        in the page header band.
+      {%- endcomment -%}
+      {%- assign body = content -%}
+      {%- assign header_title = page.institution | default: page.title -%}
+      {%- assign body_start = content | strip | slice: 0, 2 -%}
+      {%- if header_title and body_start == "<h" -%}
+        {%- assign first_heading = content | strip | split: "</h" | first -%}
+        {%- assign level = first_heading | slice: 2, 1 -%}
+        {%- assign heading_text = first_heading | split: ">" | shift | join: ">" | strip_html | downcase | replace: "&amp;", "&" | replace: "&#8217;", "" | replace: "&#8216;", "" | replace: "&#8220;", "" | replace: "&#8221;", "" | replace: "&rsquo;", "" | replace: "&lsquo;", "" | replace: "&ldquo;", "" | replace: "&rdquo;", "" | replace: "’", "" | replace: "‘", "" | replace: "“", "" | replace: "”", "" | replace: "'", "" | replace: '"', "" | replace: " ", "" | strip -%}
+        {%- assign title_text = header_title | strip_html | downcase | replace: "&amp;", "&" | replace: "&#8217;", "" | replace: "&#8216;", "" | replace: "&#8220;", "" | replace: "&#8221;", "" | replace: "&rsquo;", "" | replace: "&lsquo;", "" | replace: "&ldquo;", "" | replace: "&rdquo;", "" | replace: "’", "" | replace: "‘", "" | replace: "“", "" | replace: "”", "" | replace: "'", "" | replace: '"', "" | replace: " ", "" | strip -%}
+        {%- if heading_text == title_text -%}
+          {%- assign heading_html = first_heading | append: "</h" | append: level | append: ">" -%}
+          {%- assign body = content | remove_first: heading_html -%}
+        {%- endif -%}
+      {%- endif -%}
 
-    <main class="page-content" aria-label="Content">
-      <div class="container">
-        {{ content }}
+      {%- if page.hide_header != true and header_title %}
+        {%- include page-header.html -%}
+      {%- endif %}
+
+      <div class="page-content">
+        <div class="container">
+          {%- if page.picture %}
+          <figure class="article-hero{% if is_article %} prose-narrow{% endif %}">
+            <img src="{{ page.picture | relative_url }}" alt="">
+          </figure>
+          {%- endif %}
+          <div class="prose{% if is_article %} prose-narrow article-body{% endif %}">
+            {{ body }}
+          </div>
+        </div>
       </div>
     </main>
 

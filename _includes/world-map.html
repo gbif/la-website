@@ -1,0 +1,18 @@
+{%- comment -%}
+  World map of the community, coloured from the participants CSV.
+  To add a country, add its "Area" to _data/map_areas.yml.
+{%- endcomment -%}
+{%- include la-stats.html -%}
+<figure class="map-figure">
+  <style>
+    {%- for id in la_dev_countries %}.la-map .c-{{ id }},.la-map .p-{{ id }}{fill:var(--map-dev)}.la-map g.p-{{ id }}{display:inline}{% endfor -%}
+    {%- for id in la_live_countries %}.la-map .c-{{ id }},.la-map .p-{{ id }}{fill:var(--map-live)}.la-map g.p-{{ id }}{display:inline}{% endfor -%}
+  </style>
+  {% include world-map.svg %}
+  {%- unless include.legend == false %}
+  <figcaption class="map-legend">
+    <span><i class="swatch is-live"></i><strong>{{ la_live_countries.size }} countries</strong> with a live data portal</span>
+    <span><i class="swatch is-dev"></i><strong>{{ la_dev_countries.size }} countries</strong> in development or evaluating</span>
+  </figcaption>
+  {%- endunless %}
+</figure>

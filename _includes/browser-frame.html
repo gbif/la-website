@@ -1,5 +1,11 @@
+{%- assign frame_url = nil -%}
+{%- for p in site.data.participant_slider -%}{%- if p.country == include.country -%}{%- assign frame_url = p.url -%}{%- endif -%}{%- endfor -%}
 <div class="browser-mockup">
-  <a href="{% for p in site.data.participant_slider %}{% if p.country == include.country %}{{ p.url }}{% endif %}{% endfor %}" target="_blank">
-    <img src="/assets/img/participants/{{include.country}}.png" alt="">
+  {%- if frame_url %}
+  <a href="{{ frame_url }}" target="_blank" rel="noopener noreferrer">
+    <img src="{{ '/assets/img/participants/' | append: include.country | append: '.png' | relative_url }}" alt="Screenshot of the data portal" loading="lazy">
   </a>
+  {%- else %}
+  <img src="{{ '/assets/img/participants/' | append: include.country | append: '.png' | relative_url }}" alt="Screenshot of the data portal" loading="lazy">
+  {%- endif %}
 </div>

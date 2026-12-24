@@ -1,0 +1,40 @@
+{%- comment -%}
+  Title band shown at the top of inner pages.
+  Uses page.title (or page.institution), page.description and, for news,
+  page.date_shown and page.authors.
+{%- endcomment -%}
+{%- assign header_title = page.institution | default: page.title -%}
+{%- assign section_name = nil -%}
+{%- if page.collection == "posts" -%}
+  {%- assign section_name = "News" -%}{%- assign section_url = "/news/" -%}
+{%- elsif page.collection == "events" -%}
+  {%- assign section_name = "Events" -%}{%- assign section_url = "/events/" -%}
+{%- elsif page.collection == "projects" -%}
+  {%- assign section_name = "Projects" -%}{%- assign section_url = "/projects/" -%}
+{%- elsif page.collection == "participants" -%}
+  {%- assign section_name = "Participants" -%}{%- assign section_url = "/participants/" -%}
+{%- elsif page.url contains "/about/" -%}
+  {%- assign section_name = "About" -%}{%- assign section_url = "/about/" -%}
+{%- endif -%}
+<section class="page-header">
+  <div class="container">
+    {%- if section_name %}
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{{ "/" | relative_url }}">Home</a></li>
+        <li class="breadcrumb-item"><a href="{{ section_url | relative_url }}">{{ section_name }}</a></li>
+      </ol>
+    </nav>
+    {%- endif %}
+    <h1>{{ header_title }}</h1>
+    {%- if page.collection == "events" or page.collection == "projects" %}
+    <div class="article-meta">
+      {%- if page.type %}<span><i class="mdi mdi-tag-outline" aria-hidden="true"></i>{{ page.type }}</span>{% endif -%}
+      {%- if page.date_shown %}<span><i class="mdi mdi-calendar-blank-outline" aria-hidden="true"></i>{{ page.date_shown }}</span>{% elsif page.year %}<span><i class="mdi mdi-calendar-blank-outline" aria-hidden="true"></i>{{ page.year }}</span>{% endif -%}
+      {%- if page.status %}<span><i class="mdi mdi-progress-check" aria-hidden="true"></i>{{ page.status }}</span>{% endif -%}
+    </div>
+    {%- elsif page.description %}
+    <p class="page-lead">{{ page.description }}</p>
+    {%- endif %}
+  </div>
+</section>

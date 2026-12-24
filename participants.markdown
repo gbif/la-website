@@ -10,7 +10,7 @@ permalink: /participants/
 ### Participants with live data portals
 
 <div class="table-responsive">
-    <table class="table table-bordered table-hover"> 
+    <table class="table table-bordered table-hover table-stack"> 
         <thead class="thead-light">
             <tr>
                 <th> Institution </th>
@@ -29,18 +29,18 @@ permalink: /participants/
                         {{ participant.Installation }}
                     </a>
                 </td>
-                <td> 
+                <td data-label="Area"> 
                     {{ participant.Area }}
                 </td>
-                <td>
+                <td data-label="Language">
                     {{ participant.Language }}
                 </td>
-                <td class="column-centered">
+                <td class="column-centered" data-label="Contact">
 					{% if participant.Support %}
                     <a href="mailto:{{ participant.Support | encode_email }}" title="Contact {{ participant.Installation }}"><i class="mdi mdi-email-outline participant-email-icon" aria-hidden="true"></i></a>
                     {% endif %}
                 </td>
-				<td title="{{ participant.Status_abrev | capitalize | replace: "-", " " }}" class="column-centered">
+				<td title="{{ participant.Status_abrev | capitalize | replace: "-", " " }}" class="column-centered" data-label="Status">
                     <i class="mdi mdi-circle participant-status participant-status-{{ participant.Status_abrev }}" aria-hidden="true"></i>
 				</td>
             </tr>
@@ -52,7 +52,7 @@ permalink: /participants/
 ### Other participants and status of their data portals
 
 <div class="table-responsive">
-    <table class="table table-bordered table-hover">
+    <table class="table table-bordered table-hover table-stack">
         <thead class="thead-light">
             <tr>
                 <th> Institution </th>
@@ -74,13 +74,13 @@ permalink: /participants/
                     {{ participant.Installation }}
                 {% endif %}
                 </td>
-                <td> 
+                <td data-label="Area"> 
                     {{ participant.Area }}
                 </td>
-                <td>
+                <td data-label="Language">
                     {{ participant.Language }}
                 </td>
-                <td>
+                <td data-label="Status">
                     {{ participant["Declared status"] }}
                 </td>
             </tr>

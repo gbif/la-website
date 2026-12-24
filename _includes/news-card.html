@@ -1,0 +1,16 @@
+{%- assign p = include.post -%}
+<a class="news-card{% if include.row %} is-row{% endif %}" href="{{ p.url | relative_url }}">
+  <div class="news-thumb">
+    {%- if p.picture %}
+    <img src="{{ p.picture | relative_url }}" alt="" loading="lazy">
+    {%- else %}
+    <span class="news-thumb-icon"><i class="mdi mdi-leaf" aria-hidden="true"></i></span>
+    {%- endif %}
+  </div>
+  <div class="news-body">
+    <div class="news-date">{% if p.date_shown %}{{ p.date_shown }}{% else %}{{ p.date | date: "%B %-d, %Y" }}{% endif %}</div>
+    <h3>{{ p.title }}</h3>
+    {%- if p.summary %}<p>{{ p.summary }}</p>{% endif %}
+    {%- if p.authors and include.row %}<p class="news-authors">By {{ p.authors }}</p>{% endif %}
+  </div>
+</a>

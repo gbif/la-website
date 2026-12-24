@@ -7,7 +7,7 @@ permalink: /projects/
 
 
 <div class="table-responsive">
-	<table class="table table-bordered table-hover"> 
+	<table class="table table-bordered table-hover table-stack"> 
 		<thead class="thead-light">
 			<tr>
 				<th> Name </th>
@@ -26,19 +26,19 @@ permalink: /projects/
 						{{ project.title }}
 					</a>
 				</td>
-				<td> 
+				<td data-label="Funding"> 
 					{{ project.funding }}
 				</td>
-				<td>
+				<td data-label="Lead">
 					{{ project.lead }}
 				</td>
-				<td> 
+				<td data-label="Year"> 
 					{{ project.year }}
 				</td>
-				<td>
+				<td data-label="Type">
 					{{ project.type }}
 				</td>
-				<td>
+				<td data-label="Status">
 					{{ project.status }}
 				</td>
 			</tr>

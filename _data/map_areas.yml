@@ -1,0 +1,54 @@
+# Map of the "Area" column of ala-summary-gdocs-sheet1.csv to the countries
+# coloured on the world map (_includes/world-map.html).
+#
+# Each value is a list of country ids, as used in _includes/world-map.svg:
+# the country name in lower case, with spaces and other characters replaced
+# by "-" (e.g. "United States of America" -> united-states-of-america).
+#
+# A participant with Status_abrev "live" colours its countries as "live
+# portal"; any other listed participant colours them as "in development".
+# Rows with LA_web_status "no-list" (or empty) are not shown on the map.
+# Areas that are not listed here (e.g. regional portals) are not drawn.
+
+Andorra: [andorra]
+Argentina: [argentina]
+Australia: [australia]
+Austria: [austria]
+Barbados: [barbados]
+Belgium: [belgium]
+Benin: [benin]
+Brazil: [brazil]
+Canada: [canada]
+Chile: [chile]
+Colombia: [colombia]
+Costa Rica: [costa-rica]
+Croacia: [croatia]
+Croatia: [croatia]
+Ecuador: [ecuador]
+Estonia: [estonia]
+France: [france]
+Germany: [germany]
+Guatemala: [guatemala]
+Iberia: [spain, portugal]
+Israel: [israel]
+Luxemburg: [luxembourg]
+Luxembourg: [luxembourg]
+Netherlands: [netherlands]
+New Zealand: [new-zealand]
+Norway: [norway]
+Peru: [peru]
+Philippines: [philippines]
+Portugal: [portugal]
+South-Africa: [south-africa]
+South Africa: [south-africa]
+Spain: [spain]
+Suriname: [suriname]
+Sweden: [sweden]
+Taiwan: [taiwan]
+Tanzania: [tanzania]
+Togo: [togo]
+Trinidad & Tobago: [trinidad-and-tobago]
+UK: [united-kingdom]
+Ukraine: [ukraine]
+United Kingdom: [united-kingdom]
+USA: [united-states-of-america]

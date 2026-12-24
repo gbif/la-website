@@ -62,5 +62,15 @@ $(document).ready(function() {
 
   }
 
-  initCarousel();
+  if ($('#la-partipants-carousel').length) {
+    initCarousel();
+  }
+
+  // Header shadow once the page is scrolled
+  var $header = $('.site-header');
+  function updateHeader() {
+    $header.toggleClass('is-scrolled', $(window).scrollTop() > 8);
+  }
+  $(window).on('scroll', updateHeader);
+  updateHeader();
 });
